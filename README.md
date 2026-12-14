@@ -83,7 +83,25 @@ npm run dev
 
 ## Cloudflareへの本番デプロイ
 
-[本番サイト](https://lunaria.saedgewell.workers.dev/) は Cloudflare Workers の `lunaria` で配信しています。[wrangler.jsonc](wrangler.jsonc) には本番環境だけを定義し、バージョンごとのプレビューURLは無効にしています。GitHub へのプッシュでは自動更新されません。
+[本番サイト](https://lunaria.saedgewell.workers.dev/) は Cloudflare Workers の `lunaria` で配信しています。[wrangler.jsonc](wrangler.jsonc) には本番環境だけを定義し、バージョンごとのプレビューURLを無効にしています。
+
+### GitHub からの自動デプロイ
+
+[Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) との接続後は、`otomatty/lunaria` の `main` にプッシュすると `npm run build:production` が走ります。テスト、型チェック、ビルド、配信ファイルの検証にすべて合格した場合にだけ、`npx wrangler deploy --strict` で公開します。その他のブランチとプルリクエストのプレビューは無効です。
+
+接続の確認と初回登録には [connect-builds.ps1](scripts/connect-builds.ps1) を使えます。PowerShell 7 と Cloudflare CLI（`cf`）を使用し、本番のアカウントにログインして実行します。Cloudflare の GitHub 連携が対象リポジトリを読めることと、利用を許可されたビルドトークンが必要です。
+
+```powershell
+# 接続済みか、これから登録する内容を確認
+./scripts/connect-builds.ps1
+
+# 初回だけ実行。引数は Cloudflare に登録済みの表示名
+./scripts/connect-builds.ps1 -Apply -BuildTokenName 'ビルドトークンの名前'
+```
+
+認証の値はコマンドやリポジトリに記入しません。既存の連携設定がある場合、スクリプトは変更せずに終了します。ビルド履歴は Cloudflare の `lunaria` から確認できます。自動デプロイが完了すると、本番の `/version.json` に公開したコミットの SHA が入ります。
+
+### 手動での公開
 
 初回は `npm ci` で依存関係を用意し、`npx wrangler login` で本番の Cloudflare アカウントにログインします。
 
