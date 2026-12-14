@@ -1,0 +1,14 @@
+@font-face {
+  font-family:"Shippori Mincho";
+  font-style:normal;
+  font-weight:500;
+  font-display:swap;
+  src:url("@fontsource/shippori-mincho/files/shippori-mincho-japanese-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family:Cinzel;
+  font-style:normal;
+  font-weight:500;
+  font-display:swap;
+  src:url("@fontsource/cinzel/files/cinzel-latin-500-normal.woff2") format("woff2");
+}

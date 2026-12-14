@@ -1,0 +1,35 @@
+@page {size:A4 landscape;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fffdf6;color:#101d38;font-family:'Shippori Mincho',serif;font-weight:500;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+section{position:relative;width:297mm;height:209.88mm;padding:27px 41px 19px;break-after:page;page-break-inside:avoid;display:grid;grid-template-rows:41px 71px 1fr 37px}
+section:last-child{break-after:auto}
+section::before{content:"";position:absolute;inset:12px;border:1px solid #ccb785;pointer-events:none}
+header,.line,h1,.brand,.index,footer,.links,.meaning p{display:flex;align-items:center}
+header,footer,.line{justify-content:space-between}
+header{border-bottom:1px solid #b69a5d;padding-bottom:12px}
+.brand{font:500 21px/1 Cinzel,serif;gap:8px;letter-spacing:.14em}
+.brand svg,.index svg,.links svg{color:#aa7a26}
+.index{position:absolute;left:50%;transform:translateX(-50%);font-size:14px;letter-spacing:.18em}
+.page{font:500 17px/1 Cinzel,serif;letter-spacing:.12em}
+em{color:#97723b;font-style:normal;padding:0 8px}
+.line{padding-bottom:3px;gap:28px}
+.line h1{white-space:nowrap;font-size:23px;line-height:1.55;letter-spacing:.08em;font-weight:500;flex:none}
+h1 span{color:#875612;font-size:22px;letter-spacing:.05em;display:inline-block;border-right:1px solid #bca36d;line-height:1;padding:2px 15px 3px 2px;margin-right:16px}
+.line p{color:#283550;font-size:13px;line-height:1.7;letter-spacing:.014em}
+.columns{display:grid;grid-template-columns:repeat(4,1fr);margin:0 -14px 11px}
+article{display:grid;grid-template-rows:337px 41px 30px 1fr 62px;min-height:0;padding:0 15px;align-items:stretch}
+article+article{border-left:1px solid #ceb98d}
+.image{height:337px;text-align:center;line-height:0}
+.image img{width:202px;height:336.66px;border-radius:5% / 3%}
+h2{text-align:center;color:#111d40;font-size:18px;letter-spacing:.07em;line-height:1.5;font-weight:500;align-self:end;padding-bottom:1px}
+.motif{text-align:center;color:#845108;font-size:14px;letter-spacing:.04em;line-height:1.6}
+.symbol{font-size:13.7px;line-height:1.78;text-align:justify;letter-spacing:.02em;line-break:strict;padding-top:3px}
+.meaning{padding:9px 0 0;border-top:1px solid #cfb787;font-size:12.25px;line-height:1.8;color:#1a2948}
+.meaning p{gap:9px;white-space:nowrap}
+.meaning b{letter-spacing:.08em;color:#854e03;font-weight:500;line-height:1.13;border-right:1px solid #c9ae7b;padding-right:9px}
+.meaning p+p{margin-top:3px}
+.meaning p+p b{color:#43517a}
+footer{font-size:11px;border-top:1px solid #b69a5d;letter-spacing:.03em;color:#344059}
+footer span{font-family:Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:.01em}
+.links{gap:18px}
+a{color:#735124;text-underline-offset:2px;text-decoration-color:#c6a66e}
