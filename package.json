@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build && node scripts/licenses.mjs",
+    "deploy": "npm run build && wrangler deploy --strict",
     "portable": "node scripts/portable.mjs",
     "release": "npm run build && npm run portable",
     "preview": "vite preview --host 127.0.0.1",
@@ -29,6 +30,7 @@
     "playwright": "1.65.2",
     "sharp": "0.34.5",
     "typescript": "5.9.3",
-    "vite": "7.3.6"
+    "vite": "7.3.6",
+    "wrangler": "^4.173.1"
   }
 }

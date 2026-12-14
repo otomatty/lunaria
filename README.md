@@ -2,15 +2,23 @@
 
 星空の聖堂でカードを選び、絵に込めた意味を読み解く日本語の3Dタロット占いです。大アルカナ22枚と小アルカナ56枚を収録しています。
 
+**[ブラウザで占いをはじめる](https://lunaria.saedgewell.workers.dev/)**
+
 [単体版をダウンロード（約85 MiB）](https://github.com/otomatty/lunaria/raw/refs/heads/main/Lunaria.html)　・　[スマホ画面](docs/previews/mobile.png)　・　[4種類の「5」を見比べる](docs/previews/fives.png)　・　[数札40枚の図解を読む](https://github.com/otomatty/lunaria/raw/refs/heads/main/output/pdf/Lunaria-40.pdf)
 
 ![星詠みのタロットのホーム画面](docs/previews/home.png)
 
 ## すぐに占う
 
+パソコンやスマホで[Web版](https://lunaria.saedgewell.workers.dev/)を開くと、そのまま占えます。Web版と単体版の履歴は別々に保存されます。
+
+### オフラインで使う場合
+
 GitHub から入手する場合は、上の「単体版をダウンロード」を右クリックし、リンク先を `Lunaria.html` という名前で保存してください。通常のクリックでは HTML の中身が文字で表示されることがあります。
 
 保存した [Lunaria.html](./Lunaria.html) を Chrome や Edge で開きます。絵、書体、解説がすべて入っているので、保存後はインストールやネット接続が不要です。初回の読み込みには少し時間がかかることがあります。
+
+### 占い方
 
 1. 「占いをはじめる」を押して、一枚引きか三枚引きとテーマを選びます。テーマは総合運・恋愛・仕事・人間関係の4種類です。
 2. 最初は大アルカナ22枚と小アルカナ56枚のフルデッキが選ばれています。大アルカナだけでも占えます。
@@ -71,3 +79,17 @@ npm run dev
 | `npm run guide` | アプリと同じ額装と本文から図解冊子を作成 |
 
 ブラウザテストと冊子作成には Playwright の Chromium が必要です。未導入の場合は `npx playwright install chromium` で準備できます。ブラウザテストは静的ファイルをローカルで読み込み、単体版はオフラインで直接開きます。
+
+## Cloudflareへの本番デプロイ
+
+[本番サイト](https://lunaria.saedgewell.workers.dev/) は Cloudflare Workers の `lunaria` で配信しています。[wrangler.jsonc](wrangler.jsonc) には本番環境だけを定義し、バージョンごとのプレビューURLは無効にしています。GitHub へのプッシュでは自動更新されません。
+
+初回は `npm ci` で依存関係を用意し、`npx wrangler login` で本番の Cloudflare アカウントにログインします。
+
+```sh
+npx wrangler whoami
+npm test
+npm run deploy
+```
+
+`npm run deploy` は型チェックとビルドを行い、`dist/` の内容だけを本番に反映します。アップロード前に設定を確認するには `npm run build` に続いて `npx wrangler deploy --dry-run --strict` を実行します。
