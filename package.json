@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build && node scripts/licenses.mjs",
-    "deploy": "npm run build && wrangler deploy --strict",
+    "build:production": "npm test && npm run build && node scripts/verify-production.mjs",
+    "deploy": "npm run build:production && wrangler deploy --strict",
     "portable": "node scripts/portable.mjs",
     "release": "npm run build && npm run portable",
     "preview": "vite preview --host 127.0.0.1",

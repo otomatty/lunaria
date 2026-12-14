@@ -73,6 +73,7 @@ npm run dev
 | --- | --- |
 | `npm run release` | 型チェック後、静的配信用の `dist/` と単体版 `Lunaria.html` を作成 |
 | `npm run build` | 型チェックと静的配信用のビルド |
+| `npm run build:production` | テスト、型チェック、ビルド、配信ファイルの確認 |
 | `npm run preview` | 静的配信版をローカルで確認 |
 | `npm test` | 絵の重複とサイズ、解釈、数札の対応、抽選、画面配置、履歴を検証 |
 | `npm run test:ui` | ビルド済みの両形式を Chromium で操作し、表示と復元を検証 |
@@ -88,8 +89,7 @@ npm run dev
 
 ```sh
 npx wrangler whoami
-npm test
 npm run deploy
 ```
 
-`npm run deploy` は型チェックとビルドを行い、`dist/` の内容だけを本番に反映します。アップロード前に設定を確認するには `npm run build` に続いて `npx wrangler deploy --dry-run --strict` を実行します。
+`npm run deploy` は `npm run build:production` を実行し、すべての確認が通ったら `dist/` の内容だけを本番に反映します。公開せずに確認する場合は `npm run build:production` に続いて `npx wrangler deploy --dry-run --strict` を実行します。
