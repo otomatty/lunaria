@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { arcana, orientation, positions, setIndex, sets, shortName } from './arcana.ts'
 import { getPlate, Plate, type PlateId } from './plate.tsx'
 import { art } from './paths.ts'
-import { between, entrance, faceSize, onPage, sine, slotSize, smooth, target, type Pose, type Table } from './layout.ts'
+import { between, entrance, faceSize, glowMs, onPage, sine, slotSize, smooth, target, turnStartMs, type Pose, type Table } from './layout.ts'
 import { renderer } from './render.ts'
 
 type Props = {
@@ -107,7 +107,7 @@ function prepareStage(host: HTMLDivElement, canvas:HTMLCanvasElement, initial:Pr
     const elapsed = reduced ? 5000 : Math.max(0,now-start)
     const delta = Math.min(55,now-tick)
     const time = reduced ? 0 : now*.001
-    const end = kind==='hero' ? 1150 : kind==='reveal' ? 1440 + (spread-1)*258 : changingFan ? 510 : table.picked.length ? 555 : 1390
+    const end = kind==='hero' ? 1150 : kind==='reveal' ? turnStartMs(spread-1)+1168 : changingFan ? 510 : table.picked.length ? 555 : 1390
     const moving = elapsed < end
     if (!moving && !reduced && delta < (hovered!==-1 ? 15 : 26)) { refresh(); return }
     tick = now
@@ -124,7 +124,7 @@ function prepareStage(host: HTMLDivElement, canvas:HTMLCanvasElement, initial:Pr
       let flash = 0
       if (kind === 'reveal') {
         if (order !== -1) {
-          const t = elapsed-272-order*258
+          const t = elapsed-turnStartMs(order)
           const fly = sine(elapsed/695)
           const turn = sine(t/1020)
           const initial = layer.from || base
@@ -133,7 +133,7 @@ function prepareStage(host: HTMLDivElement, canvas:HTMLCanvasElement, initial:Pr
           p.pitch = -.145*Math.sin(turn*Math.PI)
           p.y -= .065*base.height*Math.sin(fly*Math.PI)
           p.height *= 1+.068*Math.sin(turn*Math.PI)
-          flash = Math.exp(-Math.pow((t-655)/210,2))
+          flash = Math.exp(-Math.pow((t-glowMs)/210,2))
           if (!reduced) gl?.sparkle(order,p,(t-416)/1370)
         } else {
           p = between(layer.from || base, base, smooth(elapsed/600))
@@ -281,7 +281,7 @@ export function Stage(props: Props) {
       const card=deck[index]
       return <div className={'reveal-label'+(face.short?' compact':'')} style={{
         left:w/2+(order-(spread-1)/2)*face.spacing,top:h/2+face.y+face.height*.5+(face.short ? 6 : 13),
-        width:spread===3 ? face.spacing-3 : Math.min(w,340), animationDelay:(.86+order*.258)+'s'
+        width:spread===3 ? face.spacing-3 : Math.min(w,340), animationDelay:(turnStartMs(order)+588)+'ms'
       }} key={index}>{spread===3 && <small>{positions[order]}</small>}
           <b>{setIndex(card.id)>0 && <>{sets[setIndex(card.id)]}の<wbr/></>}{shortName(card.id)}</b><span>{orientation(card)}</span>
       </div>

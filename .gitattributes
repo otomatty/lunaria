@@ -2,4 +2,5 @@
 *.webp binary
 *.png binary
 *.pdf binary
+*.mp3 binary
 Lunaria.html binary linguist-generated=true

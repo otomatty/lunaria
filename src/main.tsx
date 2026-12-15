@@ -62,7 +62,8 @@ function App() {
     } catch { setTemporary(true) }
   }
   function change(view:View) {
-    sound.play(view==='home' ? 'close' : 'open')
+    sound.cancelMotion()
+    sound.play(view==='home' ? 'close' : view==='result' ? 'read' : 'open')
     setView(view)
     setPanel(null)
     setCompare(null)
@@ -104,15 +105,15 @@ function App() {
   },[view,paused])
 
   function deal() {
-    sound.play('shuffle')
+    sound.shuffle(reduced)
     setView('draw')
     setReading(null)
     setReady(false)
     setTable({ kind:'choose',deck:shuffle(deckSize),picked:[],spread,shuffle:(table?.shuffle??0)+1,page:0 })
   }
-  function changeFan(page:number) {
+  function changeFan(page:number,direction:number) {
     if (!table || !ready || table.kind!=='choose' || page===table.page) return
-    sound.play('pick')
+    sound.slide(direction)
     setReady(false)
     setTable({...table,page})
   }
@@ -123,12 +124,12 @@ function App() {
     const reveal=picked.length===spread
     setReady(false)
     setTable({...table,picked,kind:reveal?'reveal':'choose'})
-    sound.play(reveal?'turn':'pick')
     if(reveal) {
       const entry=makeReading(theme,picked.map(i=>table.deck[i]),deckSize)
+      sound.reveal(entry.cards,reduced)
       setReading(entry)
       store([entry,...items].slice(0,historyLimit))
-    }
+    } else sound.lift(picked.length-1)
   }
   function open(value:Panel) {
     sound.play('open')
@@ -136,7 +137,7 @@ function App() {
     setPanel(value)
   }
   function inspect(index:number) {
-    sound.play('pick')
+    sound.inspect(index)
     setDetail(index)
   }
   function showNumber(row:number) {

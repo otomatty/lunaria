@@ -6,6 +6,7 @@ import { chromium } from 'playwright'
 import { arcana, sets, historyKey, makeReading } from '../src/arcana.ts'
 import { interpretation, pictures } from '../src/meanings.ts'
 import { numberGroup } from '../src/numbered.ts'
+import { checkSound, monitorAudio } from './audio.mjs'
 
 const out = '.qa/acceptance'
 await mkdir(out,{recursive:true})
@@ -30,12 +31,13 @@ async function localSite(route){
   } catch(e) {issues.push(e.message);await route.fulfill({status:404})}
 }
 
-async function openCase(label,width,height,{offline=false,motion=false,css=false,noStorage=false}={}){
+async function openCase(label,width,height,{offline=false,motion=false,css=false,noStorage=false,monitor=false}={}){
   const page=await browser.newPage({viewport:{width,height},locale:'ja-JP',reducedMotion:motion?'no-preference':'reduce',
     isMobile:width<600,hasTouch:width<600,deviceScaleFactor:1})
   page.setDefaultTimeout(14500)
   page.on('pageerror',e=>issues.push(label+': '+e.message))
   page.on('console',m=>{if(m.type()==='error')issues.push(label+': '+m.text().slice(0,200))})
+  if(monitor) await page.addInitScript(monitorAudio)
   if(css) await page.addInitScript(()=>{
     const getContext=HTMLCanvasElement.prototype.getContext
     HTMLCanvasElement.prototype.getContext=function(type,...args){
@@ -374,8 +376,14 @@ async function portable(){
   console.log('PASS portable local file, offline, WebGL animations, selection, history')
 }
 
+async function audio(){
+  await checkSound(openCase)
+  await checkSound(openCase,false,true)
+  await checkSound(openCase,true)
+}
+
 try {
-  for(const [key,job] of Object.entries({desktop,mobile,fallback,numbered,landscape,portable})){
+  for(const [key,job] of Object.entries({desktop,mobile,fallback,numbered,landscape,portable,audio})){
     if(!process.argv[2] || process.argv.slice(2).includes(key)) await job()
   }
   assert.deepEqual(issues,[])

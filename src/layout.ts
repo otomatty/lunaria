@@ -26,6 +26,10 @@ export const smooth = (n: number) => { const t = clamp(n); return t*t*(3-2*t) }
 export const cubic = (n: number) => 1 - (1-clamp(n)) ** 3
 export const sine = (n: number) => (1 - Math.cos(Math.PI * clamp(n)))/2
 
+// The foil highlight, label and sound share the same stagger, in milliseconds.
+export const turnStartMs = (order: number) => 272 + order * 258
+export const glowMs = 655
+
 export function between(a: Pose, b: Pose, f: number): Pose {
   return {
     x: lerp(a.x,b.x,f), y: lerp(a.y,b.y,f), z: lerp(a.z,b.z,f),

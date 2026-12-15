@@ -16,7 +16,7 @@ export function Header({ home, open, tell }:{home:()=>void,open:Show,tell:(text:
     try {
       const status = await sound.toggle()
       setAudible(status)
-      tell(status ? '環境音と効果音をオンにしました' : 'サウンドをオフにしました')
+      tell(status ? '聖堂の響きをオンにしました' : 'サウンドをオフにしました')
     } catch { tell('このブラウザでは音を再生できません') }
   }
   return <header className="masthead">
@@ -25,7 +25,7 @@ export function Header({ home, open, tell }:{home:()=>void,open:Show,tell:(text:
       <button onClick={()=>open('catalog')} aria-label="カード図鑑"><BookOpen/><span>カード図鑑</span></button>
       <button onClick={()=>open('history')} aria-label="占い履歴"><History/><span>占い履歴</span></button>
       <i/>
-      <button className="sound" onClick={toggle} aria-label="サウンド" title={audible?'サウンドをオフにする':'環境音と効果音をオンにする'} aria-pressed={audible}>
+      <button className="sound" onClick={toggle} aria-label="サウンド" title={audible?'サウンドをオフにする':'聖堂の環境音とカードの効果音をオンにする'} aria-pressed={audible}>
         {audible ? <Volume2/> : <VolumeX/>}
       </button>
     </nav>
@@ -115,7 +115,7 @@ export function Setup({spread,setSpread,theme,setTheme,size,setSize,back,begin}:
 }
 
 export function ReadingTable({theme,table,changeFan,ready,paused,reduced,back,reshuffle,select,auto,onReady,finish,zoom}:{
-  changeFan:(page:number)=>void,
+  changeFan:(page:number,direction:number)=>void,
   theme:Theme,table:Table,ready:boolean,paused:boolean,reduced:boolean,back:()=>void,
   reshuffle:()=>void,select:(index:number)=>void,auto:()=>void,onReady:()=>void,finish:()=>void,zoom:(card:Draw)=>void
 }) {
@@ -127,7 +127,7 @@ export function ReadingTable({theme,table,changeFan,ready,paused,reduced,back,re
   const pageable = pages>1 && !show
   const swipe=useRef<[number,number]|null>(null)
   function flip(direction:number) {
-    if (ready && !paused && pageable) changeFan((table.page+direction+pages)%pages)
+    if (ready && !paused && pageable) changeFan((table.page+direction+pages)%pages,direction)
   }
   useEffect(()=>{
     function key(e:KeyboardEvent) {
